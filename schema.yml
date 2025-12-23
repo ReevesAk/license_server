@@ -1,0 +1,73 @@
+openapi: 3.0.3
+info:
+  title: License Service API Documentation
+  version: 1.0.0
+  description: License Service provides APIs for managing licenses for various brands.
+paths:
+  /v1/licenses/{license_key}/:
+    get:
+      operationId: licenses_retrieve
+      description: Returns license key status and entitlements.
+      parameters:
+      - in: path
+        name: license_key
+        schema:
+          type: string
+        required: true
+      tags:
+      - licenses
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /v1/licenses/activate/:
+    post:
+      operationId: licenses_activate_create
+      description: Product-facing endpoint to activate a license.
+      tags:
+      - licenses
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /v1/licenses/license-keys/:
+    post:
+      operationId: licenses_license_keys_create
+      description: Brand-facing endpoint to provision a license key and licenses.
+      tags:
+      - licenses
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+  /v1/licenses/view:
+    get:
+      operationId: licenses_view_retrieve
+      description: Brand-only endpoint to list all licenses for a customer email.
+      tags:
+      - licenses
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          description: No response body
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
